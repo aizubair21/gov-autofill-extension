@@ -1,0 +1,325 @@
+:root {
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    color: #172033;
+    background: #f4f7fb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+}
+
+.shell {
+    width: min(980px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 30px 0 60px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.brand-mark {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #175cd3;
+    color: white;
+    font-weight: 800;
+}
+
+.brand h1,
+.brand p {
+    margin: 0;
+}
+
+.brand h1 {
+    font-size: 20px;
+}
+
+.brand p {
+    margin-top: 3px;
+    color: #667085;
+    font-size: 13px;
+}
+
+.privacy-pill {
+    padding: 7px 10px;
+    border-radius: 999px;
+    background: #d1fadf;
+    color: #067647;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.profile-card {
+    background: white;
+    border: 1px solid #e3e8ef;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(16, 24, 40, .05);
+    padding: 24px;
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 18px;
+}
+
+.card-heading h2,
+.card-heading p {
+    margin: 0;
+}
+
+.card-heading h2 {
+    font-size: 18px;
+}
+
+.card-heading p {
+    color: #667085;
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+.text-danger {
+    border: 0;
+    background: transparent;
+    color: #b42318;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.form-intro {
+    margin: 0 0 18px;
+    color: #667085;
+    font-size: 13px;
+}
+
+.profile-fields {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.profile-field {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #eaecf0;
+    border-radius: 10px;
+    background: #fcfcfd;
+}
+
+.field-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.field-heading label {
+    color: #344054;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.field-key {
+    display: block;
+    margin-top: 3px;
+    color: #98a2b3;
+    font: 11px ui-monospace, SFMono-Regular, monospace;
+    overflow-wrap: anywhere;
+}
+
+.field-control {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.field-control input,
+.field-control textarea,
+.field-control select,
+.custom-field-input {
+    width: 100%;
+    min-height: 42px;
+    border: 1px solid #d0d5dd;
+    border-radius: 8px;
+    padding: 9px 11px;
+    color: #101828;
+    background: white;
+    outline: none;
+    font: inherit;
+}
+
+.field-control textarea {
+    min-height: 76px;
+    resize: vertical;
+}
+
+.field-control input:focus,
+.field-control textarea:focus,
+.field-control select:focus,
+.custom-field-input:focus {
+    border-color: #84adff;
+    box-shadow: 0 0 0 3px #d1e0ff;
+}
+
+.field-remove {
+    border: 0;
+    padding: 3px 4px;
+    background: transparent;
+    color: #b42318;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.add-field-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 20px;
+    padding: 16px;
+    border: 1px dashed #b2c5e2;
+    border-radius: 10px;
+    background: #f8faff;
+}
+
+.add-field-panel h3,
+.add-field-panel p {
+    margin: 0;
+}
+
+.add-field-panel h3 {
+    font-size: 13px;
+}
+
+.add-field-panel p {
+    margin-top: 4px;
+    color: #667085;
+    font-size: 12px;
+}
+
+.add-button {
+    flex: 0 0 auto;
+    min-height: 38px;
+    border: 1px solid #b2c5e2;
+    border-radius: 8px;
+    padding: 0 12px;
+    background: white;
+    color: #175cd3;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.custom-field-editor {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr 150px auto;
+    align-items: end;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid #d1e0ff;
+    border-radius: 10px;
+    background: #f8faff;
+}
+
+.custom-field-editor label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #344054;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.custom-field-input {
+    min-height: 38px;
+    padding: 7px 9px;
+    font-size: 13px;
+}
+
+.custom-field-editor button {
+    min-height: 38px;
+    border: 0;
+    border-radius: 8px;
+    padding: 0 12px;
+    background: #175cd3;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+#saveStatus {
+    color: #067647;
+    font-size: 13px;
+}
+
+.save-button {
+    height: 42px;
+    border: 0;
+    border-radius: 8px;
+    background: #175cd3;
+    color: white;
+    padding: 0 18px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+@media (max-width: 720px) {
+    .profile-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .custom-field-editor {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .shell {
+        width: calc(100% - 24px);
+    }
+}
+
+@media (max-width: 520px) {
+    .profile-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .custom-field-editor {
+        grid-template-columns: 1fr;
+    }
+
+    .card-heading {
+        gap: 10px;
+    }
+
+    .add-field-panel {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

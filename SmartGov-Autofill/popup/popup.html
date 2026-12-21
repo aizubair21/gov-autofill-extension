@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartGov Autofill</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <header>
+      <div class="brand-mark">S</div>
+      <div>
+        <h1>SmartGov</h1>
+        <p>Secure form assistant</p>
+      </div>
+    </header>
+
+    <section id="statusCard" class="status-card">
+      <span class="status-dot"></span>
+      <div>
+        <strong id="statusTitle">Checking profile</strong>
+        <small id="statusText">Local data only</small>
+      </div>
+    </section>
+
+    <button id="fillButton" class="primary-button" type="button">
+      Fill this form
+    </button>
+
+    <button id="clearButton" class="secondary-button" type="button">
+      Clear filled fields
+    </button>
+
+    <footer>
+      <button id="optionsButton" type="button">Manage profile</button>
+      <span id="savedAt">Not configured</span>
+    </footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
