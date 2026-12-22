@@ -10,28 +10,36 @@
   <main class="shell">
     <header class="topbar">
       <div class="brand"><div class="brand-mark">S</div><div><h1>SmartGov Autofill</h1><p>Profile settings</p></div></div>
-      <span class="privacy-pill">Stored locally</span>
+      <div class="">
+        <span id="saveStatus" role="status"></span>
+        <button class="save-button" type="submit">Save profile</button>
+      </div>
     </header>
 
     <section class="profile-card">
       <div class="card-heading">
-        <div><h2>Personal profile</h2><p>Add only the information you want to reuse.</p></div>
-        <button id="clearProfile" class="text-danger" type="button">Clear profile</button>
+        <!-- <div>
+          <h2>Personal profile</h2>
+          <p>Add only the information you want to reuse. Your profile stays in this browser. Add, edit, or remove fields to fit the forms you use.
+          </p>
+        </div> -->
+        <button id="refreshProfile" onclick="refresh()" class="add-button" type="button">Refresh</button>
+        <button id="clearProfile" class="text-danger" type="button">Clear</button>
       </div>
 
       <form id="profileForm">
-        <p class="form-intro">Your profile stays in this browser. Add, edit, or remove fields to fit the forms you use.</p>
-        
         <div id="profileFields" class="profile-fields"></div>
 
         <div class="add-field-panel">
           <div><h3>Add a custom field</h3><p>Create a reusable field for any form item.</p></div>
           <button id="addField" class="add-button" type="button">＋ Add field</button>
         </div>
-        <div class="form-actions">
-          <span id="saveStatus" role="status"></span>
-          <button class="save-button" type="submit">Save profile</button>
-        </div>
+
+        <!-- <div class="add-field-panel danger">
+          <div><h3>Clear Form</h3><p>Erase all data that stored. This action might undone.</p></div>
+          <button id="clearProfile" class="add-button" type="button">Clear field</button>
+        </div> -->
+        
       </form>
     </section>
   </main>

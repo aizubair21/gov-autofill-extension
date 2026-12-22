@@ -26,7 +26,7 @@ async function refreshStatus() {
   const profile = await getProfile();
   if (profile) {
     statusCard.classList.add('ready');
-    statusTitle.textContent = 'Profile ready';
+    statusTitle.textContent = profile.smartGovProfile.applicantNameEn;
     statusText.textContent = 'Stored on this device';
     fillButton.disabled = false;
     savedAt.textContent = profile.updatedAt

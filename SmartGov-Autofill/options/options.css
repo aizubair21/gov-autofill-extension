@@ -24,6 +24,11 @@ body {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 20px;
+    position: sticky;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    background-color: #f4f7fb;
 }
 
 .brand {
@@ -68,11 +73,11 @@ body {
 }
 
 .profile-card {
-    background: white;
+    /* background: white;
     border: 1px solid #e3e8ef;
     border-radius: 16px;
     box-shadow: 0 8px 24px rgba(16, 24, 40, .05);
-    padding: 24px;
+    padding: 24px; */
 }
 
 .card-heading {
@@ -289,6 +294,37 @@ body {
     padding: 0 18px;
     font-weight: 800;
     cursor: pointer;
+}
+
+#profileFields {
+    display: block;
+}
+
+.profile-section {
+    margin-top: 18px;
+    padding: 16px;
+    border: 1px solid #e3e8ef;
+    border-radius: 12px;
+    background: #fff;
+    display: block;
+}
+
+.profile-section-heading {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eaecf0;
+}
+
+.profile-section-heading h3 {
+    margin: 0;
+    color: #344054;
+    font-size: 14px;
+}
+
+.profile-fields {
+    gap: 12px;
 }
 
 @media (max-width: 720px) {

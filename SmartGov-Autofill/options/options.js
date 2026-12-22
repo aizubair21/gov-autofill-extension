@@ -5,117 +5,150 @@ const clearProfileButton = document.getElementById('clearProfile');
 const addFieldButton = document.getElementById('addField');
 
 const defaultFields = [
-  ['applicantNameEn', "Applicant's Name", 'text'],
-  ['applicantNameBn', 'আবেদনকারীর নাম', 'text'],
-  ['fatherNameEn', "Father's Name", 'text'],
-  ['fatherNameBn', 'পিতার নাম', 'text'],
-  ['motherNameEn', "Mother's Name", 'text'],
-  ['motherNameBn', 'মাতার নাম', 'text'],
-  ['dateOfBirth', 'Date of Birth', 'date'],
-  ['nationality', 'Nationality', 'text'],
-  ['religion', 'Religion', 'text'],
-  ['gender', 'Gender', 'text'],
-  ['nationalId', 'National ID', 'text'],
-  ['birthRegistration', 'Birth Registration', 'text'],
-  ['passportId', 'Passport ID', 'text'],
-  ['maritalStatus', 'Marital Status', 'text'],
-  ['mobileNumber', 'Mobile Number', 'tel'],
-  ['email', 'Email', 'email'],
-  ['quota', 'Quota', 'text'],
-  ['departmentalStatus', 'Departmental Status', 'text'],
-  ['presentCareOf', 'Care Of', 'text'],
-  ['presentStreetAddress', 'Vill/ Road/ House/ Flat', 'text'],
-  ['presentDistrict', 'District', 'text'],
-  ['presentUpazila', 'Upazila/P.S.', 'text'],
-  ['presentPostOffice', 'Post Office', 'text'],
-  ['presentPostCode', 'Post Code', 'text'],
-  ['sscExam', 'SSC Examination', 'text'],
-  ['sscRoll', 'SSC Roll No.', 'text'],
-  ['sscGroup', 'SSC Group/Subject', 'text'],
-  ['sscGroupOther', 'SSC Other Group/Subject', 'text'],
-  ['sscBoard', 'SSC Board', 'text'],
-  ['sscBoardOther', 'SSC Other Board', 'text'],
-  ['sscResultType', 'SSC Result Type', 'text'],
-  ['sscResult', 'SSC Result/GPA', 'text'],
-  ['sscYear', 'SSC Passing Year', 'text'],
-  ['hscExam', 'HSC Examination', 'text'],
-  ['hscRoll', 'HSC Roll No.', 'text'],
-  ['hscGroup', 'HSC Group/Subject', 'text'],
-  ['hscGroupOther', 'HSC Other Group/Subject', 'text'],
-  ['hscBoard', 'HSC Board', 'text'],
-  ['hscBoardOther', 'HSC Other Board', 'text'],
-  ['hscResultType', 'HSC Result Type', 'text'],
-  ['hscResult', 'HSC Result/GPA', 'text'],
-  ['hscYear', 'HSC Passing Year', 'text'],
-  ['graExam', 'Graduate Examination', 'text'],
-  ['graInstitute', 'Graduate University/Institution', 'text'],
-  ['graInstituteOther', 'Other Graduate Institution', 'text'],
-  ['graYear', 'Graduate Passing Year', 'text'],
-  ['graSubject', 'Graduate Subject/Degree', 'text'],
-  ['graSubjectOther', 'Other Graduate Subject/Degree', 'text'],
-  ['graResultType', 'Graduate Result Type', 'text'],
-  ['graResult', 'Graduate Result/GPA', 'text'],
-  ['graDuration', 'Graduate Course Duration', 'text'],
-  ['masExam', 'Masters Examination', 'text'],
-  ['masInstitute', 'Masters University/Institution', 'text'],
-  ['masInstituteOther', 'Other Masters Institution', 'text'],
-  ['masYear', 'Masters Passing Year', 'text'],
-  ['masSubject', 'Masters Subject/Degree', 'text'],
-  ['masSubjectOther', 'Other Masters Subject/Degree', 'text'],
-  ['masResultType', 'Masters Result Type', 'text'],
-  ['masResult', 'Masters Result/GPA', 'text'],
-  ['masDuration', 'Masters Course Duration', 'text']
-].map(([key, label, type]) => ({ key, label, type, value: '', custom: false }));
+  ['applicantNameEn', "Applicant's Name", 'text', 'Personal Information'],
+  ['applicantNameBn', 'আবেদনকারীর নাম', 'text', 'Personal Information'],
+  ['fatherNameEn', "Father's Name", 'text', 'Personal Information'],
+  ['fatherNameBn', 'পিতার নাম', 'text', 'Personal Information'],
+  ['motherNameEn', "Mother's Name", 'text', 'Personal Information'],
+  ['motherNameBn', 'মাতার নাম', 'text', 'Personal Information'],
+  ['dateOfBirth', 'Date of Birth', 'date', 'Personal Information'],
+  ['nationality', 'Nationality', 'text', 'Personal Information'],
+  ['religion', 'Religion', 'text', 'Personal Information'],
+  ['gender', 'Gender', 'text', 'Personal Information'],
+  ['nationalId', 'National ID', 'text', 'Personal Information'],
+  ['birthRegistration', 'Birth Registration', 'text', 'Personal Information'],
+  ['passportId', 'Passport ID', 'text', 'Personal Information'],
+  ['maritalStatus', 'Marital Status', 'text', 'Personal Information'],
+  ['spouseName', 'Spouse Name', 'text', 'Personal Information'],
+  ['mobileNumber', 'Mobile Number', 'tel', 'Personal Information'],
+  ['email', 'Email', 'email', 'Personal Information'],
+  ['quota', 'Quota', 'text', 'Personal Information'],
+  ['departmentalStatus', 'Departmental Status', 'text', 'Personal Information'],
+  ['presentCareOf', 'Care Of', 'text', 'Address'],
+  ['presentStreetAddress', 'Vill/ Road/ House/ Flat', 'text', 'Address'],
+  ['presentDistrict', 'District', 'text', 'Address'],
+  ['presentUpazila', 'Upazila/P.S.', 'text', 'Address'],
+  ['presentPostOffice', 'Post Office', 'text', 'Address'],
+  ['presentPostCode', 'Post Code', 'text', 'Address'],
+  ['sscExam', 'SSC Examination', 'text', 'Education: SSC'],
+  ['sscRoll', 'SSC Roll No.', 'text', 'Education: SSC'],
+  ['sscGroup', 'SSC Group/Subject', 'text', 'Education: SSC'],
+  ['sscGroupOther', 'SSC Other Group/Subject', 'text', 'Education: SSC'],
+  ['sscBoard', 'SSC Board', 'text', 'Education: SSC'],
+  ['sscBoardOther', 'SSC Other Board', 'text', 'Education: SSC'],
+  ['sscResultType', 'SSC Result Type', 'text', 'Education: SSC'],
+  ['sscResult', 'SSC Result/GPA', 'text', 'Education: SSC'],
+  ['sscYear', 'SSC Passing Year', 'text', 'Education: SSC'],
+  ['hscExam', 'HSC Examination', 'text', 'Education: HSC'],
+  ['hscRoll', 'HSC Roll No.', 'text', 'Education: HSC'],
+  ['hscGroup', 'HSC Group/Subject', 'text', 'Education: HSC'],
+  ['hscGroupOther', 'HSC Other Group/Subject', 'text', 'Education: HSC'],
+  ['hscBoard', 'HSC Board', 'text', 'Education: HSC'],
+  ['hscBoardOther', 'HSC Other Board', 'text', 'Education: HSC'],
+  ['hscResultType', 'HSC Result Type', 'text', 'Education: HSC'],
+  ['hscResult', 'HSC Result/GPA', 'text', 'Education: HSC'],
+  ['hscYear', 'HSC Passing Year', 'text', 'Education: HSC'],
+  ['graExam', 'Honors Examination', 'text', 'Honors'],
+  ['graInstitute', 'Honors University/Institution', 'text', 'Honors'],
+  ['graInstituteOther', 'Other Honors Institution', 'text', 'Honors'],
+  ['graYear', 'Honors Passing Year', 'text', 'Honors'],
+  ['graSubject', 'Honors Subject/Degree', 'text', 'Honors'],
+  ['graSubjectOther', 'Other Honors Subject/Degree', 'text', 'Honors'],
+  ['graResultType', 'Honors Result Type', 'text', 'Honors'],
+  ['graResult', 'Honors Result/GPA', 'text', 'Honors'],
+  ['graDuration', 'Honors Course Duration', 'text', 'Honors'],
+  ['masExam', 'Masters Examination', 'text', 'Masters'],
+  ['masInstitute', 'Masters University/Institution', 'text', 'Masters'],
+  ['masInstituteOther', 'Other Masters Institution', 'text', 'Masters'],
+  ['masYear', 'Masters Passing Year', 'text', 'Masters'],
+  ['masSubject', 'Masters Subject/Degree', 'text', 'Masters'],
+  ['masSubjectOther', 'Other Masters Subject/Degree', 'text', 'Masters'],
+  ['masResultType', 'Masters Result Type', 'text', 'Masters'],
+  ['masResult', 'Masters Result/GPA', 'text', 'Masters'],
+  ['masDuration', 'Masters Course Duration', 'text', 'Masters']
+].map(([key, label, type, section]) => ({ key, label, type, section, value: '', custom: false }));
 
 let profileFields = defaultFields.map((field) => ({ ...field }));
 
 function renderFields() {
   fieldsContainer.replaceChildren();
-  profileFields.forEach((field, index) => {
-    const card = document.createElement('div');
-    card.className = 'profile-field';
+  const sectionNames = [
+    'Personal Information',
+    'Address',
+    'Education: SSC',
+    'Education: HSC',
+    'Honors',
+    'Masters',
+    'Custom Fields'
+  ];
 
+  sectionNames.forEach((sectionName) => {
+    const sectionFields = profileFields
+      .map((field, index) => ({ field, index }))
+      .filter(({ field }) => (field.section || 'Custom Fields') === sectionName);
+    if (!sectionFields.length) return;
+
+    const section = document.createElement('section');
+    section.className = 'profile-section';
     const heading = document.createElement('div');
-    heading.className = 'field-heading';
-    const label = document.createElement('label');
-    label.htmlFor = `profile-${field.key}`;
-    label.textContent = field.label;
-    const keyText = document.createElement('span');
-    keyText.className = 'field-key';
-    keyText.textContent = field.key;
-    label.append(keyText);
-    heading.append(label);
+    heading.className = 'profile-section-heading';
+    const title = document.createElement('h3');
+    title.textContent = sectionName;
+    heading.append(title);
 
-    if (field.custom) {
-      const removeButton = document.createElement('button');
-      removeButton.type = 'button';
-      removeButton.className = 'field-remove';
-      removeButton.textContent = 'Remove';
-      removeButton.setAttribute('aria-label', `Remove ${field.label}`);
-      removeButton.addEventListener('click', () => {
-        profileFields.splice(index, 1);
-        renderFields();
-      });
-      heading.append(removeButton);
-    }
+    const grid = document.createElement('div');
+    grid.className = 'profile-fields';
 
-    const control = field.type === 'textarea'
-      ? document.createElement('textarea')
-      : document.createElement('input');
-    if (field.type !== 'textarea') control.type = field.type;
-    control.id = `profile-${field.key}`;
-    control.name = field.key;
-    control.value = field.value || '';
-    control.dataset.profileKey = field.key;
-    control.autocomplete = 'off';
-    control.className = 'profile-value';
-    control.addEventListener('input', () => { field.value = control.value; });
+    sectionFields.forEach(({ field, index }) => {
+      const card = document.createElement('div');
+      card.className = 'profile-field';
 
-    const controlWrap = document.createElement('div');
-    controlWrap.className = 'field-control';
-    controlWrap.append(control);
-    card.append(heading, controlWrap);
-    fieldsContainer.append(card);
+      const fieldHeading = document.createElement('div');
+      fieldHeading.className = 'field-heading';
+      const label = document.createElement('label');
+      label.htmlFor = `profile-${field.key}`;
+      label.textContent = field.label;
+      const keyText = document.createElement('span');
+      keyText.className = 'field-key';
+      keyText.textContent = field.key;
+      label.append(keyText);
+      fieldHeading.append(label);
+
+      if (field.custom) {
+        const removeButton = document.createElement('button');
+        removeButton.type = 'button';
+        removeButton.className = 'field-remove';
+        removeButton.textContent = 'Remove';
+        removeButton.setAttribute('aria-label', `Remove ${field.label}`);
+        removeButton.addEventListener('click', () => {
+          profileFields.splice(index, 1);
+          renderFields();
+        });
+        fieldHeading.append(removeButton);
+      }
+
+      const control = field.type === 'textarea'
+        ? document.createElement('textarea')
+        : document.createElement('input');
+      if (field.type !== 'textarea') control.type = field.type;
+      control.id = `profile-${field.key}`;
+      control.name = field.key;
+      control.value = field.value || '';
+      control.placeholder = field.label;
+      control.dataset.profileKey = field.key;
+      control.autocomplete = 'true';
+      control.className = 'profile-value';
+      control.addEventListener('input', () => { field.value = control.value; });
+
+      const controlWrap = document.createElement('div');
+      controlWrap.className = 'field-control';
+      controlWrap.append(control);
+      card.append(fieldHeading, controlWrap);
+      grid.append(card);
+    });
+
+    section.append(heading, grid);
+    fieldsContainer.append(section);
   });
 }
 
@@ -167,7 +200,7 @@ function showCustomFieldEditor() {
       saveStatus.textContent = 'That input name already exists.';
       return;
     }
-    profileFields.push({ key, label, type: typeSelect.value, value: '', custom: true });
+    profileFields.push({ key, label, type: typeSelect.value, section: 'Custom Fields', value: '', custom: true });
     editor.remove();
     saveStatus.textContent = '';
     renderFields();
@@ -217,5 +250,10 @@ clearProfileButton.addEventListener('click', async () => {
   saveStatus.textContent = 'Profile cleared';
   setTimeout(() => { saveStatus.textContent = ''; }, 2400);
 });
+
+function refresh() {
+  renderFields()
+  loadProfile()
+}
 
 loadProfile();
