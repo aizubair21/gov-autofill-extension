@@ -234,6 +234,18 @@ body {
     cursor: pointer;
 }
 
+.clear-button {
+    flex: 0 0 auto;
+    min-height: 38px;
+    border: 1px solid #580f05;
+    border-radius: 8px;
+    padding: 0 12px;
+    background: hsl(0, 80%, 80%);
+    color: #580f05;
+    font-weight: 700;
+    cursor: pointer;
+}
+
 .custom-field-editor {
     grid-column: 1 / -1;
     display: grid;
@@ -307,6 +319,34 @@ body {
     border-radius: 12px;
     background: #fff;
     display: block;
+    position: relative;
+    overflow: hidden;
+    transition: all linear .4s;
+    height: 50px;
+}
+
+.profile-section.active {
+    transition: all linear .4s;
+    height: max-content;
+}
+
+.profile-section::after {
+    content: '';
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    transition: all linear .1s;
+    rotate: 45deg;
+    height: 10px;
+    width: 10px;
+    border-color: black;
+    border-width: 1px 1px 0px 0px;
+    border-style: solid;
+}
+
+.profile-section.active::after {
+    transition: all linear .1s;
+    rotate: 135deg;
 }
 
 .profile-section-heading {

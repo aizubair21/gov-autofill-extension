@@ -90,6 +90,8 @@ function renderFields() {
 
     const section = document.createElement('section');
     section.className = 'profile-section';
+    section.addEventListener('click', () => { expandOrCollapse(section) })
+    section.classList.add('active')
     const heading = document.createElement('div');
     heading.className = 'profile-section-heading';
     const title = document.createElement('h3');
@@ -250,6 +252,10 @@ clearProfileButton.addEventListener('click', async () => {
   saveStatus.textContent = 'Profile cleared';
   setTimeout(() => { saveStatus.textContent = ''; }, 2400);
 });
+
+function expandOrCollapse(e) {
+  e.classList.toggle('active')
+}
 
 function refresh() {
   renderFields()
