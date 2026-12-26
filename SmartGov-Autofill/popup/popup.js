@@ -5,10 +5,10 @@ const statusCard = document.getElementById('statusCard');
 const statusTitle = document.getElementById('statusTitle');
 const statusText = document.getElementById('statusText');
 const savedAt = document.getElementById('savedAt');
+const activeProfilePicker = document.getElementById('activeProfile');
 
 async function getProfile() {
-  const result = await chrome.storage.local.get('smartGovProfile');
-  return result.smartGovProfile || null;
+  return SmartGovProfiles.getActiveProfile();
 }
 
 async function ensureContentScript(tabId) {
@@ -23,14 +23,24 @@ async function sendToPage(message) {
 }
 
 async function refreshStatus() {
+  const profiles = await SmartGovProfiles.getProfiles();
   const profile = await getProfile();
+  activeProfilePicker.replaceChildren();
+  profiles.forEach((item) => {
+    const option = document.createElement('option');
+    option.value = item.id;
+    option.textContent = item.name;
+    option.selected = item.id === profile?.id;
+    activeProfilePicker.append(option);
+  });
+  activeProfilePicker.disabled = profiles.length < 2;
   if (profile) {
-    console.log(profile.fields);
-
-    statusCard.classList.add('ready');
-    statusTitle.textContent = profile.fields[0].value;
-    statusText.textContent = profile.fields[15].value;
-    fillButton.disabled = false;
+    const values = new Map((profile.fields || []).map((field) => [field.key, field.value]));
+    const hasValues = [...values.values()].some((value) => String(value || '').trim());
+    statusCard.classList.toggle('ready', hasValues);
+    statusTitle.textContent = profile.name;
+    statusText.textContent = values.get('mobileNumber') || (hasValues ? 'Active profile' : 'No saved details');
+    fillButton.disabled = !hasValues;
     savedAt.textContent = profile.updatedAt
       ? `Updated ${new Date(profile.updatedAt).toLocaleDateString()}`
       : 'Profile saved';
@@ -41,6 +51,11 @@ async function refreshStatus() {
     fillButton.disabled = true;
   }
 }
+
+activeProfilePicker.addEventListener('change', async () => {
+  await SmartGovProfiles.setActiveProfile(activeProfilePicker.value);
+  await refreshStatus();
+});
 
 fillButton.addEventListener('click', async () => {
   try {

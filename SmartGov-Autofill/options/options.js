@@ -3,6 +3,11 @@ const fieldsContainer = document.getElementById('profileFields');
 const saveStatus = document.getElementById('saveStatus');
 const clearProfileButton = document.getElementById('clearProfile');
 const addFieldButton = document.getElementById('addField');
+const profilePicker = document.getElementById('profilePicker');
+const newProfileButton = document.getElementById('newProfile');
+const renameProfileButton = document.getElementById('renameProfile');
+const deleteProfileButton = document.getElementById('deleteProfile');
+const saveProfileButton = document.getElementById('saveProfile');
 
 const defaultFields = [
   ['applicantNameEn', "Applicant's Name", 'text', 'Personal Information'],
@@ -215,8 +220,13 @@ function showCustomFieldEditor() {
 }
 
 async function loadProfile() {
-  const result = await chrome.storage.local.get('smartGovProfile');
-  const profile = result.smartGovProfile;
+  let profiles = await SmartGovProfiles.getProfiles();
+  if (!profiles.length) {
+    await SmartGovProfiles.createProfile('My Profile', defaultFields.map((field) => ({ ...field })));
+    profiles = await SmartGovProfiles.getProfiles();
+  }
+  const profile = await SmartGovProfiles.getActiveProfile();
+  renderProfilePicker(profiles, profile?.id);
   if (Array.isArray(profile?.fields)) {
     const savedByKey = new Map(profile.fields.map((field) => [field.key, field]));
     profileFields = defaultFields.map((field) => ({ ...field, ...(savedByKey.get(field.key) || {}) }));
@@ -233,33 +243,102 @@ async function loadProfile() {
   renderFields();
 }
 
+function getCurrentFields() {
+  return profileFields.map((field) => ({ ...field, value: document.querySelector(`[data-profile-key="${CSS.escape(field.key)}"]`)?.value ?? field.value ?? '' }));
+}
+
+async function saveCurrentProfile(showStatus = false) {
+  const current = await SmartGovProfiles.getActiveProfile();
+  if (!current) return null;
+  const saved = await SmartGovProfiles.saveProfile({ ...current, fields: getCurrentFields() });
+  profileFields = saved.fields;
+  if (showStatus) {
+    saveStatus.textContent = 'Profile saved';
+    setTimeout(() => { saveStatus.textContent = ''; }, 2400);
+  }
+  return saved;
+}
+
+function renderProfilePicker(profiles, activeId) {
+  profilePicker.replaceChildren();
+  profiles.forEach((profile) => {
+    const option = document.createElement('option');
+    option.value = profile.id;
+    option.textContent = profile.name;
+    option.selected = profile.id === activeId;
+    profilePicker.append(option);
+  });
+  const hasProfiles = profiles.length > 0;
+  profilePicker.disabled = !hasProfiles;
+  renameProfileButton.disabled = !hasProfiles;
+  deleteProfileButton.disabled = !hasProfiles;
+  clearProfileButton.disabled = !hasProfiles;
+}
+
+saveProfileButton.addEventListener('click', () => saveCurrentProfile(true));
+
+profilePicker.addEventListener('change', async () => {
+  await saveCurrentProfile();
+  await SmartGovProfiles.setActiveProfile(profilePicker.value);
+  await loadProfile();
+});
+
+newProfileButton.addEventListener('click', async () => {
+  await saveCurrentProfile();
+  const name = prompt('Name this profile:', 'New Profile');
+  if (name === null) return;
+  const profile = await SmartGovProfiles.createProfile(name, defaultFields.map((field) => ({ ...field })));
+  await loadProfile();
+  document.getElementById('profileFields')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  saveStatus.textContent = `${profile.name} created`;
+});
+
+renameProfileButton.addEventListener('click', async () => {
+  const profile = await SmartGovProfiles.getActiveProfile();
+  if (!profile) return;
+  await saveCurrentProfile();
+  const name = prompt('Rename profile:', profile.name);
+  if (name === null || !name.trim()) return;
+  await SmartGovProfiles.renameProfile(profile.id, name);
+  renderProfilePicker(await SmartGovProfiles.getProfiles(), profile.id);
+});
+
+deleteProfileButton.addEventListener('click', async () => {
+  const profile = await SmartGovProfiles.getActiveProfile();
+  const profiles = await SmartGovProfiles.getProfiles();
+  if (!profile) return;
+  if (profiles.length === 1) {
+    saveStatus.textContent = 'Create another profile before deleting this one.';
+    return;
+  }
+  if (!confirm(`Delete “${profile.name}”? This cannot be undone.`)) return;
+  await SmartGovProfiles.deleteProfile(profile.id);
+  await loadProfile();
+});
+
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
-  const fields = profileFields.map((field) => ({ ...field, value: document.querySelector(`[data-profile-key="${CSS.escape(field.key)}"]`)?.value || '' }));
-  await chrome.storage.local.set({ smartGovProfile: { fields, updatedAt: new Date().toISOString() } });
-  profileFields = fields;
-  saveStatus.textContent = 'Profile saved';
-  setTimeout(() => { saveStatus.textContent = ''; }, 2400);
+  await saveCurrentProfile(true);
 });
 
-addFieldButton.addEventListener('click', showCustomFieldEditor);
-
+/* Save before switching or deleting so edits are not lost. */
 clearProfileButton.addEventListener('click', async () => {
-  if (!confirm('Clear all saved profile information?')) return;
-  await chrome.storage.local.remove('smartGovProfile');
-  profileFields = defaultFields.map((field) => ({ ...field }));
+  if (!confirm('Clear all values in this profile? Custom fields will be kept.')) return;
+  profileFields = getCurrentFields().map((field) => ({ ...field, value: '' }));
   renderFields();
-  saveStatus.textContent = 'Profile cleared';
+  await saveCurrentProfile();
+  saveStatus.textContent = 'Profile values cleared';
   setTimeout(() => { saveStatus.textContent = ''; }, 2400);
 });
+
+/*
+ * The extension used one `smartGovProfile` object. Loading it is handled in
+ * storage.js, which migrates it into the profiles collection once.
+ */
+addFieldButton.addEventListener('click', showCustomFieldEditor);
 
 function expandOrCollapse(e) {
   e.classList.toggle('active')
-}
-
-function refresh() {
-  renderFields()
-  loadProfile()
 }
 
 loadProfile();

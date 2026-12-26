@@ -61,6 +61,26 @@ header p {
     background: white;
 }
 
+.profile-select-label {
+    display: block;
+    margin: 0 0 5px;
+    color: #667085;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.profile-select {
+    width: 100%;
+    height: 38px;
+    margin-bottom: 12px;
+    border: 1px solid #d0d5dd;
+    border-radius: 8px;
+    padding: 0 10px;
+    background: white;
+    color: #172033;
+    font: inherit;
+}
+
 .status-dot {
     width: 9px;
     height: 9px;

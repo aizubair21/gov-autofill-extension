@@ -1,16 +1,8 @@
-chrome.runtime.onInstalled.addListener(() => {
-  chrome.storage.local.get('smartGovProfile', (result) => {
-    if (!result.smartGovProfile) {
-      chrome.storage.local.set({ smartGovProfile: null });
-    }
-  });
-});
+importScripts('storage.js');
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.type === 'GET_PROFILE') {
-    chrome.storage.local.get('smartGovProfile', (result) => {
-      sendResponse({ profile: result.smartGovProfile || null });
-    });
+    SmartGovProfiles.getActiveProfile().then((profile) => sendResponse({ profile }));
     return true;
   }
 });

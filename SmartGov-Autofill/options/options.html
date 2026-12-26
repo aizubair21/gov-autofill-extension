@@ -14,7 +14,7 @@
       </div><div><h1>SmartGov Autofill</h1><p>Profile settings</p></div></div>
       <div class="">
         <span id="saveStatus" role="status"></span>
-        <button class="save-button" type="submit">Save profile</button>
+        <button id="saveProfile" class="save-button" type="button">Save profile</button>
       </div>
     </header>
 
@@ -25,7 +25,14 @@
           <p>Add only the information you want to reuse. Your profile stays in this browser. Add, edit, or remove fields to fit the forms you use.
           </p>
         </div> -->
-        <button id="clearProfile" class="clear-button" type="button">Clear</button>
+        <div class="profile-actions">
+          <label class="profile-picker-label" for="profilePicker">Profile</label>
+          <select id="profilePicker" aria-label="Active profile"></select>
+          <button id="newProfile" class="profile-action-button" type="button">New</button>
+          <button id="renameProfile" class="profile-action-button" type="button">Rename</button>
+          <button id="deleteProfile" class="clear-button" type="button">Delete</button>
+          <button id="clearProfile" class="clear-button" type="button">Clear values</button>
+        </div>
       </div>
 
       <form id="profileForm">
@@ -44,6 +51,7 @@
       </form>
     </section>
   </main>
+  <script src="../scripts/storage.js"></script>
   <script src="options.js"></script>
 </body>
 </html>

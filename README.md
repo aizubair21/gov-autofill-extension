@@ -1,6 +1,6 @@
 # SmartGov Autofill
 
-SmartGov Autofill is a Chromium browser extension for filling government and public-service forms more quickly. It stores a reusable profile locally in the browser and matches profile values with form fields on the active page.
+SmartGov Autofill is a Chromium browser extension for filling government and public-service forms more quickly. It stores multiple reusable profiles locally in the browser and matches the selected profile's values with form fields on the active page.
 
 ## About
 
@@ -12,7 +12,7 @@ The extension includes fields for:
 - Honors and master's degree details
 - Custom fields
 
-Profile data is saved in Chrome's local extension storage. The extension does not send saved profile information to a server.
+Profile data is saved in Chrome's local extension storage. Create separate profiles for different applicants or use cases, then choose the active profile in the extension popup or profile settings. The extension does not send saved profile information to a server.
 
 ## Installation
 
@@ -25,16 +25,17 @@ Profile data is saved in Chrome's local extension storage. The extension does no
 
 1. Click the SmartGov Autofill extension icon.
 2. Select **Manage profile**.
-3. Enter the required personal, address, and education information.
-4. Add custom fields if needed.
-5. Click **Save profile**.
-6. Open the government or public-service form you want to complete.
-7. Open the extension and click **Fill this form**.
+3. Choose an existing profile or click **New** to create one. Profiles can be renamed or deleted from profile settings.
+4. Enter the required personal, address, and education information.
+5. Add custom fields if needed.
+6. Click **Save profile**.
+7. Open the government or public-service form you want to complete.
+8. Choose the profile to use in the extension popup and click **Fill this form**.
 
 Fields filled by the extension are marked as filled for the current page. Use **Clear filled fields** from the popup to remove values added by the extension.
 
-To remove the entire saved profile, open profile settings and click **Clear**.
+Use **Clear values** to empty the selected profile while keeping its custom fields, or **Delete** to remove the selected profile entirely. Existing single-profile data is migrated into a profile the first time the updated extension is opened.
 
 ## Privacy
 
-Data is stored locally in the browser using `chrome.storage.local`. Review each form before submitting it, and use **Clear** or **Clear filled fields** when you no longer need the saved or entered information.
+Data is stored locally in the browser using `chrome.storage.local`. Review each form before submitting it, and use **Clear values** or **Clear filled fields** when you no longer need the saved or entered information.

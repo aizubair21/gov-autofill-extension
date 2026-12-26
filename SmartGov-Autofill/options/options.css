@@ -88,6 +88,47 @@ body {
     margin-bottom: 18px;
 }
 
+.profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.profile-picker-label {
+    color: #344054;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.profile-actions select {
+    min-width: 170px;
+    height: 38px;
+    border: 1px solid #d0d5dd;
+    border-radius: 8px;
+    padding: 0 10px;
+    background: white;
+    color: #172033;
+    font: inherit;
+}
+
+.profile-action-button {
+    min-height: 38px;
+    border: 1px solid #d0d5dd;
+    border-radius: 8px;
+    padding: 0 11px;
+    background: white;
+    color: #344054;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.profile-action-button:disabled,
+.clear-button:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+}
+
 .card-heading h2,
 .card-heading p {
     margin: 0;
@@ -238,11 +279,11 @@ body {
 .clear-button {
     flex: 0 0 auto;
     min-height: 38px;
-    border: 1px solid #580f05;
+    border: 1px solid #d0d5dd;
     border-radius: 8px;
     padding: 0 12px;
-    background: hsl(0, 80%, 80%);
-    color: #580f05;
+    background: white;
+    color: #b42318;
     font-weight: 700;
     cursor: pointer;
 }
@@ -393,6 +434,15 @@ body {
 
     .card-heading {
         gap: 10px;
+        flex-direction: column;
+    }
+
+    .profile-actions {
+        width: 100%;
+    }
+
+    .profile-actions select {
+        flex: 1 1 100%;
     }
 
     .add-field-panel {
