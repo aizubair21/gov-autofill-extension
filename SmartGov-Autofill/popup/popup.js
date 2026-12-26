@@ -1,4 +1,5 @@
 const fillButton = document.getElementById('fillButton');
+const saveFormButton = document.getElementById('saveFormButton');
 const clearButton = document.getElementById('clearButton');
 const optionsButton = document.getElementById('optionsButton');
 const statusCard = document.getElementById('statusCard');
@@ -41,6 +42,7 @@ async function refreshStatus() {
     statusTitle.textContent = profile.name;
     statusText.textContent = values.get('mobileNumber') || (hasValues ? 'Active profile' : 'No saved details');
     fillButton.disabled = !hasValues;
+    saveFormButton.disabled = false;
     savedAt.textContent = profile.updatedAt
       ? `Updated ${new Date(profile.updatedAt).toLocaleDateString()}`
       : 'Profile saved';
@@ -49,6 +51,7 @@ async function refreshStatus() {
     statusTitle.textContent = 'Profile not configured';
     statusText.textContent = 'Add your details to begin';
     fillButton.disabled = true;
+    saveFormButton.disabled = true;
   }
 }
 
@@ -64,6 +67,35 @@ fillButton.addEventListener('click', async () => {
     statusTitle.textContent = response?.filled ? `${response.filled} fields filled` : 'No matching fields';
   } catch (error) {
     statusTitle.textContent = 'Unable to fill this page';
+  }
+});
+
+saveFormButton.addEventListener('click', async () => {
+  saveFormButton.disabled = true;
+  try {
+    const profile = await getProfile();
+    if (!profile) throw new Error('No active profile');
+    const response = await sendToPage({ type: 'EXTRACT_PROFILE', profile });
+    const extractedValues = response?.values || {};
+    const extractedKeys = new Set(Object.keys(extractedValues));
+    if (!extractedKeys.size) {
+      statusTitle.textContent = 'No matching form data found';
+      statusText.textContent = 'Check the form labels or enter values first';
+      return;
+    }
+
+    const fields = (profile.fields || []).map((field) => extractedKeys.has(field.key)
+      ? { ...field, value: extractedValues[field.key] }
+      : field);
+    await SmartGovProfiles.saveProfile({ ...profile, fields });
+    statusTitle.textContent = `${extractedKeys.size} values saved`;
+    statusText.textContent = `Saved to ${profile.name}`;
+    savedAt.textContent = `Updated ${new Date().toLocaleDateString()}`;
+  } catch (error) {
+    statusTitle.textContent = 'Unable to save form data';
+    statusText.textContent = 'This page may not allow form access';
+  } finally {
+    saveFormButton.disabled = false;
   }
 });
 

@@ -126,6 +126,24 @@ button {
     background: #1849a9;
 }
 
+.capture-button {
+    margin-top: 8px;
+    background: #d1fadf;
+    color: #067647;
+}
+
+.capture-button:hover {
+    background: #a6f4c5;
+}
+
+.capture-note {
+    display: block;
+    margin: 6px 2px 2px;
+    color: #667085;
+    font-size: 10px;
+    line-height: 1.4;
+}
+
 .secondary-button {
     margin-top: 8px;
     background: #eaf0f8;

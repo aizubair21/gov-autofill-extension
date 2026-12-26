@@ -32,6 +32,8 @@ Profile data is saved in Chrome's local extension storage. Create separate profi
 7. Open the government or public-service form you want to complete.
 8. Choose the profile to use in the extension popup and click **Fill this form**.
 
+To capture values already entered on a form, open the popup and click **Save form data to profile**. The extension reads only fields it can match to the active profile, skips blank values, passwords, and checkboxes, and saves the matched values locally without clearing unmatched profile fields. Review the profile before reusing the captured data.
+
 Fields filled by the extension are marked as filled for the current page. Use **Clear filled fields** from the popup to remove values added by the extension.
 
 Use **Clear values** to empty the selected profile while keeping its custom fields, or **Delete** to remove the selected profile entirely. Existing single-profile data is migrated into a profile the first time the updated extension is opened.

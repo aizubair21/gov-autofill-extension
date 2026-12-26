@@ -156,6 +156,41 @@
     return filled;
   }
 
+  function extractProfileValues(profile) {
+    const definitions = Array.isArray(profile?.fields)
+      ? profile.fields.filter((field) => field.key && field.label)
+      : [];
+    const controls = [...document.querySelectorAll(
+      'input:not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="password"]):not([type="file"]):not([type="image"]), textarea, select'
+    )];
+    const processed = new Set();
+    const values = {};
+
+    definitions.forEach((definition) => {
+      const matches = controls.filter((field) => matchesDefinition(field, definition)
+        && !field.disabled && !field.readOnly && field.type !== 'checkbox' && !processed.has(field));
+      if (!matches.length) return;
+
+      if (matches.every((field) => field.type === 'radio')) {
+        const selected = matches.find((field) => field.checked);
+        matches.forEach((field) => processed.add(field));
+        if (selected && String(selected.value).trim()) values[definition.key] = String(selected.value);
+        return;
+      }
+
+      const field = matches.find((candidate) => candidate.type !== 'radio' && candidate.tagName !== 'SELECT'
+        ? String(candidate.value || '').trim()
+        : candidate.tagName === 'SELECT' && candidate.selectedIndex >= 0 && String(candidate.value || '').trim());
+      matches.forEach((candidate) => processed.add(candidate));
+      if (!field) return;
+
+      const value = field.value;
+      if (String(value).trim()) values[definition.key] = String(value);
+    });
+
+    return values;
+  }
+
   function clearFilledFields() {
     const fields = document.querySelectorAll('[data-smart-gov-filled="true"]');
     let cleared = 0;
@@ -173,6 +208,11 @@
   chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     if (message.type === 'FILL_PROFILE') {
       sendResponse({ filled: fillProfile(message.profile) });
+      return true;
+    }
+    if (message.type === 'EXTRACT_PROFILE') {
+      const values = extractProfileValues(message.profile);
+      sendResponse({ values, extracted: Object.keys(values).length });
       return true;
     }
     if (message.type === 'CLEAR_PROFILE') {
