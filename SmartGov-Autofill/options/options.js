@@ -3,7 +3,7 @@ const fieldsContainer = document.getElementById('profileFields');
 const saveStatus = document.getElementById('saveStatus');
 const clearProfileButton = document.getElementById('clearProfile');
 const addFieldButton = document.getElementById('addField');
-const profilePicker = document.getElementById('profilePicker');
+const profileList = document.getElementById('profileList');
 const newProfileButton = document.getElementById('newProfile');
 const renameProfileButton = document.getElementById('renameProfile');
 const deleteProfileButton = document.getElementById('deleteProfile');
@@ -268,16 +268,23 @@ async function saveCurrentProfile(showStatus = false) {
 }
 
 function renderProfilePicker(profiles, activeId) {
-  profilePicker.replaceChildren();
+  profileList.replaceChildren();
   profiles.forEach((profile) => {
-    const option = document.createElement('option');
-    option.value = profile.id;
-    option.textContent = profile.name;
-    option.selected = profile.id === activeId;
-    profilePicker.append(option);
+    const item = document.createElement('label');
+    item.className = 'profile-list-item';
+    const radio = document.createElement('input');
+    radio.type = 'radio';
+    radio.name = 'activeProfile';
+    radio.value = profile.id;
+    radio.checked = profile.id === activeId;
+    radio.setAttribute('aria-label', `Use ${profile.name}`);
+    const name = document.createElement('span');
+    name.className = 'profile-list-name';
+    name.textContent = profile.name;
+    item.append(radio, name);
+    profileList.append(item);
   });
   const hasProfiles = profiles.length > 0;
-  profilePicker.disabled = !hasProfiles;
   renameProfileButton.disabled = !hasProfiles;
   deleteProfileButton.disabled = !hasProfiles;
   clearProfileButton.disabled = !hasProfiles;
@@ -285,9 +292,10 @@ function renderProfilePicker(profiles, activeId) {
 
 saveProfileButton.addEventListener('click', () => saveCurrentProfile(true));
 
-profilePicker.addEventListener('change', async () => {
+profileList.addEventListener('change', async (event) => {
+  if (event.target.name !== 'activeProfile' || !event.target.checked) return;
   await saveCurrentProfile();
-  await SmartGovProfiles.setActiveProfile(profilePicker.value);
+  await SmartGovProfiles.setActiveProfile(event.target.value);
   await loadProfile();
 });
 

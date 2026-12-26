@@ -12,56 +12,62 @@
       <div class="brand"><div class="brand-mark">
         <img src="../assets/icons/auto-fill.png" height="38" alt="">
       </div><div><h1>SmartGov Autofill</h1><p>Profile settings</p></div></div>
-      <div class="">
-        <span id="saveStatus" role="status"></span>
-        <button id="saveProfile" class="save-button" type="button">Save profile</button>
-      </div>
     </header>
 
-    <section class="profile-card">
-      <div class="card-heading">
-        <!-- <div>
-          <h2>Personal profile</h2>
-          <p>Add only the information you want to reuse. Your profile stays in this browser. Add, edit, or remove fields to fit the forms you use.
-          </p>
-        </div> -->
-        <div class="profile-actions">
-          <label class="profile-picker-label" for="profilePicker">Profile</label>
-          <select id="profilePicker" aria-label="Active profile"></select>
-          <button id="newProfile" class="profile-action-button" type="button">New</button>
+    <div class="workspace">
+      <section class="profile-card data-panel" aria-labelledby="dataHeading">
+        <div class="data-heading">
+          <div>
+            <h2 id="dataHeading">Profile data</h2>
+            <p>Edit the reusable information for the selected profile.</p>
+          </div>
+        </div>
+
+        <form id="profileForm">
+          <div id="profileFields" class="profile-fields"></div>
+
+          <div class="add-field-panel">
+            <div><h3>Add a custom field</h3><p>Create a reusable field for any form item.</p></div>
+            <button id="addField" class="add-button" type="button">＋ Add field</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="management-panel" aria-labelledby="managementHeading">
+        <div class="management-heading">
+          <div>
+            <h2 id="managementHeading">Profiles</h2>
+            <p>Choose which profile is active.</p>
+          </div>
+          <button id="newProfile" class="profile-action-button new-profile-button" type="button">＋ New</button>
+        </div>
+
+        <div id="profileList" class="profile-list" role="radiogroup" aria-label="Active profile"></div>
+
+        <div class="management-actions">
           <button id="renameProfile" class="profile-action-button" type="button">Rename</button>
           <button id="deleteProfile" class="clear-button" type="button">Delete</button>
           <button id="clearProfile" class="clear-button" type="button">Clear values</button>
         </div>
-      </div>
 
-      <div class="backup-actions">
-        <div>
-          <h3>Profile backup</h3>
-          <p>Export all profiles to JSON, or import a backup. Imports add profiles without replacing existing ones.</p>
-        </div>
-        <div class="backup-buttons">
-          <button id="exportProfiles" class="profile-action-button" type="button">Export profiles</button>
-          <button id="importProfilesButton" class="profile-action-button" type="button">Import backup</button>
-          <input id="importProfilesFile" type="file" accept="application/json,.json" hidden>
-        </div>
-      </div>
-
-      <form id="profileForm">
-        <div id="profileFields" class="profile-fields"></div>
-
-        <div class="add-field-panel">
-          <div><h3>Add a custom field</h3><p>Create a reusable field for any form item.</p></div>
-          <button id="addField" class="add-button" type="button">＋ Add field</button>
+        <div class="sidebar-save">
+          <span id="saveStatus" role="status" aria-live="polite"></span>
+          <button id="saveProfile" class="save-button" type="button">Save profile</button>
         </div>
 
-        <!-- <div class="add-field-panel danger">
-          <div><h3>Clear Form</h3><p>Erase all data that stored. This action might undone.</p></div>
-          <button id="clearProfile" class="add-button" type="button">Clear field</button>
-        </div> -->
-        
-      </form>
-    </section>
+        <section class="backup-actions" aria-labelledby="backupHeading">
+          <div>
+            <h3 id="backupHeading">Profile backup</h3>
+            <p>Export all profiles or import a backup. Imports keep existing profiles.</p>
+          </div>
+          <div class="backup-buttons">
+            <button id="exportProfiles" class="profile-action-button" type="button">Export</button>
+            <button id="importProfilesButton" class="profile-action-button" type="button">Import</button>
+            <input id="importProfilesFile" type="file" accept="application/json,.json" hidden>
+          </div>
+        </section>
+      </aside>
+    </div>
   </main>
   <script src="../scripts/storage.js"></script>
   <script src="options.js"></script>
