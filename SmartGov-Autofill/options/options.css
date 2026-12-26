@@ -8,6 +8,47 @@
     box-sizing: border-box;
 }
 
+.icon-library {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.button-icon {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.profile-action-button,
+.clear-button,
+.save-button,
+.add-button,
+.custom-field-editor button,
+.field-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.profile-action-button:focus-visible,
+.clear-button:focus-visible,
+.save-button:focus-visible,
+.add-button:focus-visible,
+.custom-field-editor button:focus-visible,
+.field-remove:focus-visible {
+    outline: 3px solid #84adff;
+    outline-offset: 2px;
+}
+
 body {
     margin: 0;
     min-height: 100vh;

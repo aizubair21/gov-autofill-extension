@@ -17,6 +17,18 @@ const BACKUP_VERSION = 1;
 const MAX_BACKUP_SIZE = 5 * 1024 * 1024;
 const allowedFieldTypes = new Set(['text', 'email', 'tel', 'date', 'number', 'url', 'textarea']);
 
+function createActionIcon(iconName) {
+  const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  icon.classList.add('button-icon');
+  icon.setAttribute('aria-hidden', 'true');
+  icon.setAttribute('focusable', 'false');
+  icon.setAttribute('viewBox', '0 0 24 24');
+  const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+  use.setAttribute('href', `#icon-${iconName}`);
+  icon.append(use);
+  return icon;
+}
+
 const defaultFields = [
   ['applicantNameEn', "Applicant's Name", 'text', 'Personal Information'],
   ['applicantNameBn', 'আবেদনকারীর নাম', 'text', 'Personal Information'],
@@ -134,6 +146,7 @@ function renderFields() {
         removeButton.type = 'button';
         removeButton.className = 'field-remove';
         removeButton.textContent = 'Remove';
+        removeButton.prepend(createActionIcon('delete'));
         removeButton.setAttribute('aria-label', `Remove ${field.label}`);
         removeButton.addEventListener('click', () => {
           profileFields.splice(index, 1);
@@ -204,6 +217,7 @@ function showCustomFieldEditor() {
   const createButton = document.createElement('button');
   createButton.type = 'button';
   createButton.textContent = 'Create';
+  createButton.prepend(createActionIcon('add'));
   createButton.addEventListener('click', () => {
     const key = nameField.input.value.trim();
     const label = labelField.input.value.trim();

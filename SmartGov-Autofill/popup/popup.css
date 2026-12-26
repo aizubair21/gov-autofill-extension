@@ -7,6 +7,25 @@
     box-sizing: border-box;
 }
 
+.icon-library {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.button-icon {
+    display: block;
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
 body {
     width: 340px;
     margin: 0;
@@ -109,6 +128,10 @@ header p {
 }
 
 button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
     width: 100%;
     height: 42px;
     border-radius: 9px;
@@ -160,6 +183,8 @@ footer {
 }
 
 footer button {
+    display: inline-flex;
+    justify-content: flex-start;
     width: auto;
     height: auto;
     background: transparent;

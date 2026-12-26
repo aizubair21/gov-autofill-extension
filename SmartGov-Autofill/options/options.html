@@ -7,6 +7,15 @@
   <link rel="stylesheet" href="options.css">
 </head>
 <body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24"><path d="m4 16.5-.8 4.3 4.3-.8L19.8 7.7a2.1 2.1 0 0 0-3-3L4 16.5Z"/><path d="m15.5 6 3 3"/></symbol>
+    <symbol id="icon-delete" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M5.5 7l1 14h11l1-14M9 7V4h6v3"/></symbol>
+    <symbol id="icon-clear" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M5.5 7l1 14h11l1-14M9 7V4h6v3"/><path d="m9 12 6 6m0-6-6 6"/></symbol>
+    <symbol id="icon-save" viewBox="0 0 24 24"><path d="M5 3h12l4 4v14H3V3h2Z"/><path d="M7 3v6h10V3M7 21v-8h10v8"/></symbol>
+    <symbol id="icon-export" viewBox="0 0 24 24"><path d="M12 15V3m0 0L7 8m5-5 5 5"/><path d="M5 13v7h14v-7"/></symbol>
+    <symbol id="icon-import" viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M5 14v6h14v-6"/></symbol>
+  </svg>
   <main class="shell">
     <header class="topbar">
       <div class="brand"><div class="brand-mark">
@@ -28,7 +37,7 @@
 
           <div class="add-field-panel">
             <div><h3>Add a custom field</h3><p>Create a reusable field for any form item.</p></div>
-            <button id="addField" class="add-button" type="button">＋ Add field</button>
+            <button id="addField" class="add-button" type="button"><svg class="button-icon" aria-hidden="true"><use href="#icon-add"></use></svg><span>Add field</span></button>
           </div>
         </form>
       </section>
@@ -39,20 +48,20 @@
             <h2 id="managementHeading">Profiles</h2>
             <p>Choose which profile is active.</p>
           </div>
-          <button id="newProfile" class="profile-action-button new-profile-button" type="button">＋ New</button>
+          <button id="newProfile" class="profile-action-button new-profile-button" type="button"><svg class="button-icon" aria-hidden="true"><use href="#icon-add"></use></svg><span>New</span></button>
         </div>
 
         <div id="profileList" class="profile-list" role="radiogroup" aria-label="Active profile"></div>
 
         <div class="management-actions">
-          <button id="renameProfile" class="profile-action-button" type="button">Rename</button>
-          <button id="deleteProfile" class="clear-button" type="button">Delete</button>
-          <button id="clearProfile" class="clear-button" type="button">Clear values</button>
+          <button id="renameProfile" class="profile-action-button" type="button"><svg class="button-icon" aria-hidden="true"><use href="#icon-edit"></use></svg><span>Rename</span></button>
+          <button id="deleteProfile" class="clear-button" type="button"><svg class="button-icon" aria-hidden="true"><use href="#icon-delete"></use></svg><span>Delete</span></button>
+          <button id="clearProfile" class="clear-button" type="button"><svg class="button-icon" aria-hidden="true"><use href="#icon-clear"></use></svg><span>Clear values</span></button>
         </div>
 
         <div class="sidebar-save">
           <span id="saveStatus" role="status" aria-live="polite"></span>
-          <button id="saveProfile" class="save-button" type="button">Save profile</button>
+          <button id="saveProfile" class="save-button" type="button"><svg class="button-icon" aria-hidden="true"><use href="#icon-save"></use></svg><span>Save profile</span></button>
         </div>
 
         <section class="backup-actions" aria-labelledby="backupHeading">
@@ -61,8 +70,8 @@
             <p>Export all profiles or import a backup. Imports keep existing profiles.</p>
           </div>
           <div class="backup-buttons">
-            <button id="exportProfiles" class="profile-action-button" type="button">Export</button>
-            <button id="importProfilesButton" class="profile-action-button" type="button">Import</button>
+            <button id="exportProfiles" class="profile-action-button" type="button"><svg class="button-icon" aria-hidden="true"><use href="#icon-export"></use></svg><span>Export</span></button>
+            <button id="importProfilesButton" class="profile-action-button" type="button"><svg class="button-icon" aria-hidden="true"><use href="#icon-import"></use></svg><span>Import</span></button>
             <input id="importProfilesFile" type="file" accept="application/json,.json" hidden>
           </div>
         </section>

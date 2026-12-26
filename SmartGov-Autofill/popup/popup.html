@@ -7,6 +7,12 @@
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-fill" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h5M8 16h3"/><path d="m15 15 2 2 4-5"/></symbol>
+    <symbol id="icon-capture" viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M5 14v6h14v-6"/></symbol>
+    <symbol id="icon-clear" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M5.5 7l1 14h11l1-14M9 7V4h6v3"/><path d="m9 12 6 6m0-6-6 6"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></symbol>
+  </svg>
   <main class="popup">
     <header>
       <div class="brand-mark">
@@ -30,20 +36,20 @@
     <select id="activeProfile" class="profile-select" aria-label="Active profile"></select>
 
     <button id="fillButton" class="primary-button" type="button">
-      Fill this form
+      <svg class="button-icon" aria-hidden="true"><use href="#icon-fill"></use></svg><span>Fill this form</span>
     </button>
 
     <button id="saveFormButton" class="capture-button" type="button">
-      Save form data to profile
+      <svg class="button-icon" aria-hidden="true"><use href="#icon-capture"></use></svg><span>Save form data to profile</span>
     </button>
     <small class="capture-note">Only matched, non-empty fields are saved. Passwords and checkboxes are skipped.</small>
 
     <button id="clearButton" class="secondary-button" type="button">
-      Clear filled fields
+      <svg class="button-icon" aria-hidden="true"><use href="#icon-clear"></use></svg><span>Clear filled fields</span>
     </button>
 
     <footer>
-      <button id="optionsButton" type="button">Manage profile</button>
+      <button id="optionsButton" type="button"><svg class="button-icon" aria-hidden="true"><use href="#icon-settings"></use></svg><span>Manage profile</span></button>
       <span id="savedAt">Not configured</span>
     </footer>
   </main>
