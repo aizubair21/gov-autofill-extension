@@ -90,10 +90,10 @@ function renderFields() {
 
     const section = document.createElement('section');
     section.className = 'profile-section';
-    section.addEventListener('click', () => { expandOrCollapse(section) })
     section.classList.add('active')
     const heading = document.createElement('div');
     heading.className = 'profile-section-heading';
+    heading.addEventListener('click', () => { expandOrCollapse(section) })
     const title = document.createElement('h3');
     title.textContent = sectionName;
     heading.append(title);

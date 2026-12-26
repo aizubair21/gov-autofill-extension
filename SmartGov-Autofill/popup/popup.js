@@ -25,9 +25,11 @@ async function sendToPage(message) {
 async function refreshStatus() {
   const profile = await getProfile();
   if (profile) {
+    console.log(profile.fields);
+
     statusCard.classList.add('ready');
-    statusTitle.textContent = profile.smartGovProfile.applicantNameEn;
-    statusText.textContent = 'Stored on this device';
+    statusTitle.textContent = profile.fields[0].value;
+    statusText.textContent = profile.fields[15].value;
     fillButton.disabled = false;
     savedAt.textContent = profile.updatedAt
       ? `Updated ${new Date(profile.updatedAt).toLocaleDateString()}`
