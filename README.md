@@ -36,6 +36,8 @@ Fields filled by the extension are marked as filled for the current page. Use **
 
 Use **Clear values** to empty the selected profile while keeping its custom fields, or **Delete** to remove the selected profile entirely. Existing single-profile data is migrated into a profile the first time the updated extension is opened.
 
+Use **Export profiles** in profile settings to download a JSON backup of all profiles. **Import backup** validates a SmartGov JSON backup and adds its profiles without replacing existing profiles; name conflicts are automatically renamed. Importing activates the backup's previously active profile.
+
 ## Privacy
 
 Data is stored locally in the browser using `chrome.storage.local`. Review each form before submitting it, and use **Clear values** or **Clear filled fields** when you no longer need the saved or entered information.

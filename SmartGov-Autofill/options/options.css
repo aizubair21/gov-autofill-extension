@@ -129,6 +129,40 @@ body {
     opacity: .55;
 }
 
+.backup-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0 0 18px;
+    padding: 14px 16px;
+    border: 1px solid #e3e8ef;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.backup-actions h3,
+.backup-actions p {
+    margin: 0;
+}
+
+.backup-actions h3 {
+    color: #344054;
+    font-size: 13px;
+}
+
+.backup-actions p {
+    margin-top: 4px;
+    color: #667085;
+    font-size: 12px;
+}
+
+.backup-buttons {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 8px;
+}
+
 .card-heading h2,
 .card-heading p {
     margin: 0;
@@ -448,5 +482,18 @@ body {
     .add-field-panel {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .backup-actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .backup-buttons {
+        width: 100%;
+    }
+
+    .backup-buttons button {
+        flex: 1;
     }
 }

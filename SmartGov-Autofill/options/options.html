@@ -35,6 +35,18 @@
         </div>
       </div>
 
+      <div class="backup-actions">
+        <div>
+          <h3>Profile backup</h3>
+          <p>Export all profiles to JSON, or import a backup. Imports add profiles without replacing existing ones.</p>
+        </div>
+        <div class="backup-buttons">
+          <button id="exportProfiles" class="profile-action-button" type="button">Export profiles</button>
+          <button id="importProfilesButton" class="profile-action-button" type="button">Import backup</button>
+          <input id="importProfilesFile" type="file" accept="application/json,.json" hidden>
+        </div>
+      </div>
+
       <form id="profileForm">
         <div id="profileFields" class="profile-fields"></div>
 

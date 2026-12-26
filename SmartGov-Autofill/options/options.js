@@ -8,6 +8,14 @@ const newProfileButton = document.getElementById('newProfile');
 const renameProfileButton = document.getElementById('renameProfile');
 const deleteProfileButton = document.getElementById('deleteProfile');
 const saveProfileButton = document.getElementById('saveProfile');
+const exportProfilesButton = document.getElementById('exportProfiles');
+const importProfilesButton = document.getElementById('importProfilesButton');
+const importProfilesFile = document.getElementById('importProfilesFile');
+
+const BACKUP_FORMAT = 'smartgov-autofill-profiles';
+const BACKUP_VERSION = 1;
+const MAX_BACKUP_SIZE = 5 * 1024 * 1024;
+const allowedFieldTypes = new Set(['text', 'email', 'tel', 'date', 'number', 'url', 'textarea']);
 
 const defaultFields = [
   ['applicantNameEn', "Applicant's Name", 'text', 'Personal Information'],
@@ -329,6 +337,91 @@ clearProfileButton.addEventListener('click', async () => {
   await saveCurrentProfile();
   saveStatus.textContent = 'Profile values cleared';
   setTimeout(() => { saveStatus.textContent = ''; }, 2400);
+});
+
+exportProfilesButton.addEventListener('click', async () => {
+  await saveCurrentProfile();
+  const profiles = await SmartGovProfiles.getProfiles();
+  if (!profiles.length) {
+    saveStatus.textContent = 'There are no profiles to export.';
+    return;
+  }
+  const activeProfile = await SmartGovProfiles.getActiveProfile();
+  const backup = {
+    format: BACKUP_FORMAT,
+    version: BACKUP_VERSION,
+    exportedAt: new Date().toISOString(),
+    activeProfileId: activeProfile?.id || null,
+    profiles
+  };
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `smartgov-profiles-${new Date().toISOString().slice(0, 10)}.json`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  saveStatus.textContent = `${profiles.length} profile${profiles.length === 1 ? '' : 's'} exported`;
+});
+
+importProfilesButton.addEventListener('click', () => importProfilesFile.click());
+
+function validateBackup(payload) {
+  if (!payload || payload.format !== BACKUP_FORMAT || payload.version !== BACKUP_VERSION) {
+    throw new Error('This is not a supported SmartGov profile backup.');
+  }
+  if (!Array.isArray(payload.profiles) || payload.profiles.length < 1 || payload.profiles.length > 100) {
+    throw new Error('The backup must contain between 1 and 100 profiles.');
+  }
+
+  return payload.profiles.map((profile, profileIndex) => {
+    if (!profile || typeof profile.name !== 'string' || !profile.name.trim() || !Array.isArray(profile.fields) || profile.fields.length > 1000) {
+      throw new Error(`Profile ${profileIndex + 1} has invalid profile data.`);
+    }
+    const seenKeys = new Set();
+    const fields = profile.fields.map((field, fieldIndex) => {
+      if (!field || typeof field.key !== 'string' || !/^[A-Za-z][A-Za-z0-9_]*$/.test(field.key)
+        || typeof field.label !== 'string' || !field.label.trim() || !allowedFieldTypes.has(field.type)
+        || !['string', 'number', 'boolean'].includes(typeof field.value)) {
+        throw new Error(`Profile ${profileIndex + 1}, field ${fieldIndex + 1} is invalid.`);
+      }
+      const normalizedKey = field.key.toLocaleLowerCase();
+      if (seenKeys.has(normalizedKey)) throw new Error(`Profile ${profileIndex + 1} contains duplicate field names.`);
+      seenKeys.add(normalizedKey);
+      return {
+        key: field.key,
+        label: field.label.trim(),
+        type: field.type,
+        section: typeof field.section === 'string' ? field.section : 'Custom Fields',
+        value: String(field.value),
+        custom: Boolean(field.custom)
+      };
+    });
+    const updatedAt = typeof profile.updatedAt === 'string' && Number.isFinite(Date.parse(profile.updatedAt))
+      ? profile.updatedAt
+      : new Date().toISOString();
+    return { name: profile.name.trim(), fields, updatedAt };
+  });
+}
+
+importProfilesFile.addEventListener('change', async () => {
+  const file = importProfilesFile.files?.[0];
+  importProfilesFile.value = '';
+  if (!file) return;
+  try {
+    if (file.size > MAX_BACKUP_SIZE) throw new Error('The backup file is larger than 5 MB.');
+    const payload = JSON.parse(await file.text());
+    const profiles = validateBackup(payload);
+    if (!confirm(`Import ${profiles.length} profile${profiles.length === 1 ? '' : 's'}? Existing profiles will be kept; name conflicts will be renamed.`)) return;
+
+    await saveCurrentProfile();
+    const sourceActiveIndex = payload.profiles.findIndex((profile) => profile.id === payload.activeProfileId);
+    const addedProfiles = await SmartGovProfiles.importProfiles(profiles, sourceActiveIndex);
+    await loadProfile();
+    saveStatus.textContent = `${addedProfiles.length} profile${addedProfiles.length === 1 ? '' : 's'} imported`;
+  } catch (error) {
+    saveStatus.textContent = error instanceof Error ? error.message : 'Unable to import this backup.';
+  }
 });
 
 /*

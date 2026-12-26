@@ -86,5 +86,31 @@
     return { profiles: remaining, activeProfileId: nextActiveId };
   }
 
-  globalThis.SmartGovProfiles = { getProfiles, getActiveProfile, setActiveProfile, saveProfile, createProfile, renameProfile, deleteProfile };
+  async function importProfiles(importedProfiles, activeIndex = 0) {
+    const { profiles } = await readState();
+    const usedNames = new Set(profiles.map((profile) => String(profile.name || '').toLocaleLowerCase()));
+    const added = importedProfiles.map((source, index) => {
+      const baseName = String(source.name || 'Imported Profile').trim() || 'Imported Profile';
+      let name = baseName;
+      let suffix = 1;
+      while (usedNames.has(name.toLocaleLowerCase())) {
+        name = `${baseName} (Imported${suffix > 1 ? ` ${suffix}` : ''})`;
+        suffix++;
+      }
+      usedNames.add(name.toLocaleLowerCase());
+      return {
+        id: createId(),
+        name,
+        fields: source.fields,
+        updatedAt: source.updatedAt || new Date().toISOString(),
+        sourceIndex: index
+      };
+    });
+    const importedActive = added[activeIndex] || added[0];
+    profiles.push(...added.map(({ sourceIndex, ...profile }) => profile));
+    await persistState(profiles, importedActive?.id || profiles[0]?.id || null);
+    return added.map(({ sourceIndex, ...profile }) => profile);
+  }
+
+  globalThis.SmartGovProfiles = { getProfiles, getActiveProfile, setActiveProfile, saveProfile, createProfile, renameProfile, deleteProfile, importProfiles };
 })();
